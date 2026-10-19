@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Chemistry",
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = [
     "eisyfit-bayes-drt2",
     "eisyfit-galvani>=0.5.1",
