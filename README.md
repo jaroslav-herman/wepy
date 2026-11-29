@@ -20,17 +20,24 @@ For a reproducible `uv` project, pin the released version in `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-    "eisyfit-wepy>=0.1.6",
+    "eisyfit-wepy>=0.2.0",
 ]
 ```
 
 To install directly from a git tag instead, use:
 
 ```shell
-pip install "eisyfit-wepy @ git+https://github.com/jaroslav-herman/wepy.git@v0.1.6"
+pip install "eisyfit-wepy @ git+https://github.com/jaroslav-herman/wepy.git@v0.2.0"
 ```
 
 ## What's new
+
+### 0.2.0
+
+- Removed LaTeX rendering: the `wepy.plots` module (which set `text.usetex`) is deleted.
+- Deleted the `wepy.loopeis` and `wepy.eis` modules; the public API is now `wepy.basics` and `wepy.iv_curve`.
+- Fixed `NameError`s in `wepy.iv_curve` by qualifying `wepy.basics` helpers; removed debug prints and dead commented-out code.
+- Dropped the `main.py` stub and checked-in `*.egg-info`; added a `.gitignore`.
 
 ### 0.1.6
 
