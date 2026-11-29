@@ -6,14 +6,13 @@ APIs. Older analysis scripts commonly import these modules explicitly.
 
 __version__ = "0.1.6"
 
-from . import basics, iv_curve, plots
+from . import basics, iv_curve
 from .basics import *
 from .iv_curve import *
 
 __all__ = [
     "basics",
     "iv_curve",
-    "plots",
     "get_sample_name",
     "read_mpr",
     "read_mpt_dataframe",
