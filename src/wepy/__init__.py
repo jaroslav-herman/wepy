@@ -12,8 +12,8 @@ from .iv_curve import *
 
 __all__ = [
     "basics",
-    "iv_curve",
     "get_sample_name",
+    "iv_curve",
     "read_mpr",
     "read_mpt_dataframe",
 ]

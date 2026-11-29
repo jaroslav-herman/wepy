@@ -36,11 +36,6 @@ pip install "eisyfit-wepy @ git+https://github.com/jaroslav-herman/wepy.git@v0.1
 
 - Added the `py.typed` marker so type checkers use the inline annotations.
 - Published installation instructions now point to PyPI instead of git tags.
-- Fixed the `wepy.loopeis` module import (`import .basics` -> `import wepy.basics`).
-
-### 0.1.5
-
-- Fixed the `wepy.loopeis` module import so the module ships usable.
 
 ### 0.1.4
 

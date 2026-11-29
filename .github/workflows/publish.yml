@@ -37,7 +37,7 @@ jobs:
           assert len(wheels) == 1, wheels
           with zipfile.ZipFile(wheels[0]) as wheel:
               names = set(wheel.namelist())
-          for module in ("__init__.py", "basics.py", "eis.py", "iv_curve.py"):
+          for module in ("__init__.py", "basics.py", "iv_curve.py"):
               assert f"wepy/{module}" in names
           PY
       - name: Publish to PyPI

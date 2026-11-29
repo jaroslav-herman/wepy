@@ -1,11 +1,12 @@
-import pandas as pd
 import unittest
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from pathlib import Path
+
+import pandas as pd
 
 import wepy
-import wepy.basics as basics
+from wepy import basics
 from wepy.iv_curve import IV_curves_data
 
 

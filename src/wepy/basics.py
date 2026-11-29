@@ -1,13 +1,11 @@
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 import os
 import warnings
 from glob import glob
-from galvani import MPRfile
 
-# from hybdrt.models import DRT
-from scipy.interpolate import interp1d
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from galvani import MPRfile
 
 
 def data_average(df, variable_name="<I>/mA", val=1, f_min=0, f_max=2e4):
@@ -32,7 +30,7 @@ def get_header_lines(filepath):
     # split by ":" and take the right part
     try:
         n_header = int(line2.split(":")[1])
-    except Exception:
+    except (ValueError, IndexError):
         raise ValueError(f"Could not parse header line: {line2}")
     return n_header
 
@@ -166,7 +164,7 @@ def load_folders(
             for name in os.listdir(folder)
             if os.path.isdir(os.path.join(folder, name))
         ]
-    except Exception as e:
+    except OSError as e:
         return f"Error accessing path: {e}"
 
     if mode not in {"all", "any"}:
@@ -475,7 +473,7 @@ def get_day(file):
         else:
             day = file[start : start + i + 4]
     else:
-        raise Exception("No 'day' or 'Day' in file name.")
+        raise ValueError("No 'day' or 'Day' in file name.")
     return int(day[3 + i :])
 
 
@@ -486,15 +484,12 @@ def get_procedure(file):
 
         if file[start + 8].isnumeric() == False:
             i = 1
-            print(file[start + 8])
-        else:
-            pass
         if file[start + i + 9].isnumeric():
             procedure = file[start - 1 : start + i + 10]
         else:
             procedure = file[start - 1 : start + i + 9]
     else:
-        raise Exception("No 'procedure' or 'Procedure' in file name.")
+        raise ValueError("No 'procedure' or 'Procedure' in file name.")
     return int(procedure[9 + i :])
 
 
@@ -513,7 +508,7 @@ def files_without_ext(files):
                 break
             if i > 15:
                 files_new.append(file)
-                raise Exception("Cannot remove EC-Lab extension. Check the file name.")
+                raise ValueError("Cannot remove EC-Lab extension. Check the file name.")
                 break
     return files_new
 
